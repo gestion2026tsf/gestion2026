@@ -835,8 +835,8 @@ body.dash-zoom-200 .bar-label,body.dash-zoom-200 .neta-big,body.dash-zoom-200 .s
                 <span class="multi-option-text">Todos ACTIVADO 2026</span>
               </label>
               <label class="multi-option active-all">
-                <input type="checkbox" value="OCTUBRE_2026" class="estado-check" onchange="applyDashFilter()">
-                <span class="multi-option-text">OCTUBRE 2026</span>
+                <input type="checkbox" value="MES_ACTUAL" class="estado-check" onchange="applyDashFilter()">
+                <span class="multi-option-text" id="estadoMesActualLabel">MES ACTUAL</span>
               </label>
               <div id="estadoOpciones"></div>
             </div>
@@ -1006,8 +1006,8 @@ body.dash-zoom-200 .bar-label,body.dash-zoom-200 .neta-big,body.dash-zoom-200 .s
                 <span class="multi-option-text">Todos ACTIVADO 2026</span>
               </label>
               <label class="multi-option active-all">
-                <input type="checkbox" value="OCTUBRE_2026" class="estado-exp-check" onchange="filterTable()">
-                <span class="multi-option-text">OCTUBRE 2026</span>
+                <input type="checkbox" value="MES_ACTUAL" class="estado-exp-check" onchange="filterTable()">
+                <span class="multi-option-text" id="estadoExpMesActualLabel">MES ACTUAL</span>
               </label>
               <div id="estadoExpOpciones"></div>
             </div>
@@ -1194,6 +1194,26 @@ const FLOW_URL     = 'https://default2e32ce4d97184ed381d28de99f5e6a.e3.environme
 const FLOW_SECRET  = 'TSF2026';
 
 const COL_FUNC='FNCNR',COL_NETA='NETA',COL_FECHA='FECHA',COL_ESTGES='EST_GES',COL_ESTCOM='EST_COM',COL_ZONA='ZONA',COL_PROD='PRODUCTO',COL_SUC='SUCURSAL';
+
+// Filtro mensual automático: siempre apunta al mes y año del navegador.
+const MESES_CORTOS=['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SET','OCT','NOV','DIC'];
+const MESES_LARGOS=['ENERO','FEBRERO','MARZO','ABRIL','MAYO','JUNIO','JULIO','AGOSTO','SETIEMBRE','OCTUBRE','NOVIEMBRE','DICIEMBRE'];
+function getCurrentMonthKey(){
+  const hoy=new Date();
+  return MESES_CORTOS[hoy.getMonth()]+String(hoy.getFullYear()).slice(-2);
+}
+function getCurrentMonthLabel(){
+  const hoy=new Date();
+  return MESES_LARGOS[hoy.getMonth()]+' '+hoy.getFullYear();
+}
+function actualizarEtiquetaMesActual(){
+  const label=getCurrentMonthLabel();
+  ['estadoMesActualLabel','estadoExpMesActualLabel'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el)el.textContent=label;
+  });
+}
+
 /* Paleta Total para el donut: amarillos y grises cálidos alternados */
 const PALETTE=['#F2B705','#2A2926','#FFD23F','#6B675F','#C99A00','#A29D93','#FFE58A','#3A3834','#D6D1C6','#8C6A00'];
 const CAMPOS_INTERNOS=['ItemInternalId','@odata.etag','ID'];
@@ -1252,6 +1272,7 @@ function signOut(){
 }
 
 function showApp(){
+  actualizarEtiquetaMesActual();
   document.body.classList.add('app-mode');
   document.getElementById('login-screen').style.display='none';
   document.getElementById('app').style.display='flex';
@@ -1303,6 +1324,7 @@ async function flowRequest(payload){
 }
 
 async function loadData(background=false){
+  actualizarEtiquetaMesActual();
   if(!background){showLoading(true);showLoadProgress(true);updateLoadProgress(10,0);}
   try{
     const data=await flowRequest({accion:'leer'});
@@ -1367,7 +1389,7 @@ function updateEstadoLabel(){
     btn.textContent='Todos';
   }else if(seleccionados.length===1){
     if(seleccionados[0]==='ACTIVADO_2026') btn.textContent='Todos ACTIVADO 2026';
-    else if(seleccionados[0]==='OCTUBRE_2026') btn.textContent='OCTUBRE 2026';
+    else if(seleccionados[0]==='MES_ACTUAL') btn.textContent=getCurrentMonthLabel();
     else btn.textContent=seleccionados[0];
   }else{
     btn.textContent=seleccionados.length+' seleccionados';
@@ -1387,8 +1409,8 @@ function updateDashFilters(){
 
   const activo2026=document.querySelector('.estado-check[value="ACTIVADO_2026"]');
   if(activo2026)activo2026.checked=seleccionadosPrevios.has('ACTIVADO_2026');
-  const octubre2026=document.querySelector('.estado-check[value="OCTUBRE_2026"]');
-  if(octubre2026)octubre2026.checked=seleccionadosPrevios.has('OCTUBRE_2026');
+  const mesActual=document.querySelector('.estado-check[value="MES_ACTUAL"]');
+  if(mesActual)mesActual.checked=seleccionadosPrevios.has('MES_ACTUAL');
 
   const zonaPrev=document.getElementById('filtroZonaDash').value;
   const prodPrev=document.getElementById('filtroProductoDash').value;
@@ -1420,7 +1442,7 @@ function applyDashFilter(){
     const cumpleEstado =
       estGes.length===0 ||
       (estGes.includes('ACTIVADO_2026') && isActivado(r)) ||
-      (estGes.includes('OCTUBRE_2026') && getMesKeyFromRow(r) === 'OCT26') ||
+      (estGes.includes('MES_ACTUAL') && getMesKeyFromRow(r) === getCurrentMonthKey()) ||
       estGes.includes(estado);
     return cumpleEstado &&
       (!zona || String(r[COL_ZONA]||'').trim()===zona) &&
@@ -1581,12 +1603,12 @@ function getTasaKey(){ return getTeaKey() || getPesoTeaKey(); }
 function parseTasa(val){ return parseTasaDecimal(val); }
 function getMesKeyFromRow(r){
   const meses={ENE:1,FEB:2,MAR:3,ABR:4,MAY:5,JUN:6,JUL:7,AGO:8,SET:9,SEP:9,OCT:10,NOV:11,DIC:12};
-  const etiquetas={1:'ENE26',2:'FEB26',3:'MAR26',4:'ABR26',5:'MAY26',6:'JUN26',7:'JUL26',8:'AGO26',9:'SET26',10:'OCT26',11:'NOV26',12:'DIC26'};
   const extractMes = (txt)=>{
     txt = String(txt || '').toUpperCase();
-    const match = txt.match(/(ENE|FEB|MAR|ABR|MAY|JUN|JUL|AGO|SET|SEP|OCT|NOV|DIC)\s*\.?\s*(26|2026)?/);
+    const match = txt.match(/(ENE|FEB|MAR|ABR|MAY|JUN|JUL|AGO|SET|SEP|OCT|NOV|DIC)\s*\.?\s*(\d{2}|20\d{2})?/);
     if(!match) return null;
-    return etiquetas[meses[match[1]]] || null;
+    const anio=match[2]?(match[2].length===4?match[2].slice(-2):match[2]):'26';
+    return MESES_CORTOS[meses[match[1]]-1]+anio;
   };
   return extractMes(r[COL_ESTGES]) ||
          extractMes(r[COL_ESTCOM]) ||
@@ -1595,7 +1617,7 @@ function getMesKeyFromRow(r){
            if(fechaKey){
              const fv=r[fechaKey];
              const dt=typeof fv==='number'?new Date(Math.round((fv-25569)*86400*1000)):new Date(fv);
-             if(!isNaN(dt)) return etiquetas[dt.getMonth()+1] || 'S/Mes';
+             if(!isNaN(dt)) return MESES_CORTOS[dt.getMonth()]+String(dt.getFullYear()).slice(-2);
            }
            return 'S/Mes';
          })();
@@ -1982,7 +2004,7 @@ function updateEstadoExpLabel(){
   if(seleccionados.length===0) btn.textContent='Todos los estados';
   else if(seleccionados.length===1){
     if(seleccionados[0]==='ACTIVADO_2026')btn.textContent='Todos ACTIVADO 2026';
-    else if(seleccionados[0]==='OCTUBRE_2026')btn.textContent='OCTUBRE 2026';
+    else if(seleccionados[0]==='MES_ACTUAL')btn.textContent=getCurrentMonthLabel();
     else btn.textContent=seleccionados[0];
   }else btn.textContent=seleccionados.length+' seleccionados';
 }
@@ -2003,7 +2025,7 @@ function filterTable(){
     const cumpleEstado =
       estados.length===0 ||
       (estados.includes('ACTIVADO_2026') && isActivado(r)) ||
-      (estados.includes('OCTUBRE_2026') && getMesKeyFromRow(r) === 'OCT26') ||
+      (estados.includes('MES_ACTUAL') && getMesKeyFromRow(r) === getCurrentMonthKey()) ||
       estados.includes(est);
     const cumpleFuncionario = !funcQ || func.toLowerCase().includes(funcQ);
     return(!q||txt.includes(q))&&(!prod||String(r[COL_PROD]).includes(prod))&&cumpleFuncionario&&cumpleEstado;
@@ -2032,8 +2054,8 @@ function updateFiltros(){
   }).join('');
   const activo=document.querySelector('.estado-exp-check[value="ACTIVADO_2026"]');
   if(activo)activo.checked=seleccionadosPrevios.has('ACTIVADO_2026');
-  const octubre=document.querySelector('.estado-exp-check[value="OCTUBRE_2026"]');
-  if(octubre)octubre.checked=seleccionadosPrevios.has('OCTUBRE_2026');
+  const mesActual=document.querySelector('.estado-exp-check[value="MES_ACTUAL"]');
+  if(mesActual)mesActual.checked=seleccionadosPrevios.has('MES_ACTUAL');
   updateEstadoExpLabel();
   if(typeof actualizarRRHH==='function')actualizarRRHH();
 }
