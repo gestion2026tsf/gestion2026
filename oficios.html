@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TOTAL | Gestión Documental LSB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--black:#141516;--black2:#202226;--gold:#f2c43d;--gold2:#d6a91e;--blue:#0879d9;--bg:#f1f3f6;--ink:#171b21;--muted:#66717d;--line:#e1e5ea;--white:#fff;--green:#176b43;--greenbg:#e4f3e9;--amber:#95600a;--amberbg:#fff2d4;--red:#a52a24;--redbg:#fde9e7;--shadow:0 20px 54px rgba(12,18,24,.15);--radius:16px}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink)}body{background:var(--bg);font-size:14px;line-height:1.45}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.48}a{color:inherit}
+.topbar{height:78px;background:var(--black);color:#fff;border-bottom:2px solid var(--gold);display:flex;align-items:center;gap:20px;padding:0 clamp(16px,3vw,36px);position:sticky;top:0;z-index:20;box-shadow:0 4px 18px rgba(0,0,0,.18)}
+.brand{display:flex;align-items:center;gap:11px;min-width:185px}.brand-mark{height:38px;width:38px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-weight:800;font-size:17px}.brand-name{font-size:17px;font-weight:800;letter-spacing:.04em}.brand-sub{font-size:8px;color:#b8bec6;letter-spacing:.12em;margin-top:2px}.top-divider{height:40px;width:1px;background:#4b4d50}.module-title{font-size:17px;font-weight:750;letter-spacing:-.02em}.module-sub{font-size:10px;color:#c5c9ce;margin-top:3px}.userbox{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:11px;font-weight:700;white-space:nowrap}.avatar{height:36px;width:36px;border-radius:50%;background:#fff;color:#222;display:grid;place-items:center;font-size:15px;font-weight:800}
+.app{max-width:1600px;margin:0 auto;padding:16px 22px 34px}.screen{display:none}.screen.active{display:block}
+.hero{position:relative;min-height:calc(100vh - 110px);overflow:hidden;border-radius:3px;background:linear-gradient(90deg,rgba(10,11,12,.58),rgba(10,11,12,.44)),url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2200&q=88') center/cover;box-shadow:var(--shadow)}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.20));pointer-events:none}
+.hero:after{content:"";position:absolute;left:-8%;bottom:-90px;width:62%;height:150px;background:linear-gradient(160deg,transparent 32%,#d8a916 33%,#f2c43d 68%,transparent 69%);transform:skewY(-7deg);opacity:.9;pointer-events:none}
+.hero-inner{position:relative;z-index:1;min-height:calc(100vh - 110px);display:grid;grid-template-columns:minmax(250px,.8fr) minmax(520px,1.2fr);gap:34px;align-items:center;padding:44px clamp(24px,5vw,74px)}
+.hero-copy{max-width:560px;justify-self:end}.hero-heading{display:flex;align-items:flex-start;gap:20px}.hero-heading:before{content:"";width:6px;height:86px;background:var(--gold);margin-top:4px;flex:none}.hero-heading h1{margin:0;color:#fff;font-size:clamp(38px,4.2vw,58px);line-height:1.04;letter-spacing:-1.7px;font-weight:800}.hero-heading span{color:var(--gold)}.hero-copy p{margin:14px 0 0 26px;color:#f0f1f2;font-size:15px;line-height:1.6;max-width:480px}
+.select-card{width:min(760px,100%);justify-self:start;background:rgba(255,255,255,.98);border:1px solid rgba(255,255,255,.7);border-radius:18px;padding:24px 26px 22px;box-shadow:0 20px 50px rgba(0,0,0,.25);color:var(--ink)}
+.card-head{display:flex;align-items:center;gap:17px;padding-bottom:18px;border-bottom:1px solid #e6e8eb}.cloud-icon{width:52px;height:52px;flex:none;display:grid;place-items:center}.cloud-icon svg{width:48px;height:40px}.card-head h2{margin:0;font-size:21px;line-height:1.2;font-weight:750;letter-spacing:-.5px}.card-head p{margin:6px 0 0;color:#68717b;font-size:13px}.spacer{flex:1}.btn{border:1px solid transparent;border-radius:8px;padding:11px 16px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .16s,border-color .16s,transform .16s}.btn:hover{transform:translateY(-1px)}.btn-primary{background:var(--gold);color:#171717}.btn-primary:hover{background:#e7b82b}.btn-secondary{background:#fff;border-color:#d2d7de;color:#303741}.btn-secondary:hover{background:#f7f8fa;border-color:#b9c1ca}.btn-dark{background:#191b1e;color:#fff}.btn:disabled{transform:none}
+.folder-row{display:flex;align-items:center;gap:12px;margin-top:22px}.folder-select{height:52px;flex:1;min-width:0;padding:0 14px;border:1px solid #d6dbe1;border-radius:5px;background:#fff;color:#252a31;font-size:13px;outline:none}.folder-select:focus{border-color:#c5a03c;box-shadow:0 0 0 3px rgba(242,196,61,.16)}.hint{font-size:11px;color:#68727e;margin:10px 0 0 4px}.status{display:none;margin-top:14px;padding:11px 13px;border-radius:8px;font-size:12px;line-height:1.5}.status.show{display:block}.status.error{background:var(--redbg);color:var(--red);border:1px solid #f1cfcc}.status.good{background:var(--greenbg);color:var(--green);border:1px solid #cce6d5}.status.info{background:#edf3f9;color:#315b7d;border:1px solid #d7e5f2}.progress{height:6px;background:#e8ebef;border-radius:20px;overflow:hidden;margin-top:13px}.progress[hidden]{display:none}.progress i{display:block;width:0;height:100%;background:var(--gold2);transition:width .2s}
+.screen-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:4px 0 16px}.screen-head h1{font-size:24px;margin:0;letter-spacing:-.5px}.screen-head p{font-size:11px;color:var(--muted);margin:4px 0 0}.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 5px 18px rgba(20,25,30,.045)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}.stat{display:flex;align-items:center;gap:13px;padding:15px 17px}.stat-icon{width:42px;height:42px;border-radius:12px;background:#f2f4f6;display:grid;place-items:center;font-size:19px}.stat b{display:block;font-size:22px;line-height:1.1}.stat small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.filters{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:12px;border-bottom:1px solid var(--line)}.filters input,.filters select{border:1px solid #d8dde4;border-radius:7px;padding:10px 12px;font-size:11px;background:#fff}.filters input{flex:1;min-width:230px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:850px}th{background:#f7f8fa;color:#5a6470;text-align:left;font-size:10px;padding:12px 11px;white-space:nowrap}td{font-size:11px;padding:12px 11px;border-top:1px solid #edf0f3;vertical-align:middle}tbody tr:hover td{background:#fffdf6}.pill{display:inline-flex;align-items:center;border-radius:20px;padding:4px 8px;font-size:9px;font-weight:800}.pill.ok{background:var(--greenbg);color:var(--green)}.pill.warn{background:var(--amberbg);color:var(--amber)}.pill.neutral{background:#eef1f4;color:#59636e}.empty{padding:34px;text-align:center;color:var(--muted);font-size:12px}.row-action{border:0;background:transparent;color:#795b12;font-weight:750;font-size:11px;padding:5px}.row-action:hover{text-decoration:underline}.bottom{padding:12px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line)}.footnote{text-align:right;color:#77818c;font-size:10px;margin-top:10px}.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:18px;z-index:50}.modal.open{display:flex}.dialog{background:#fff;border-radius:14px;width:min(520px,100%);padding:22px;box-shadow:0 24px 70px rgba(0,0,0,.3)}.dialog h3{margin:0 0 8px;font-size:18px}.dialog p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+@media(max-width:980px){.hero-inner{grid-template-columns:1fr;gap:22px;padding:36px 26px}.hero-copy{justify-self:start}.select-card{justify-self:start}.hero{min-height:auto}.hero-inner{min-height:auto}.hero-copy p{max-width:650px}}
+@media(max-width:640px){.topbar{height:auto;min-height:68px;padding:9px 12px;gap:10px}.brand{min-width:auto}.brand-name{font-size:15px}.brand-sub{font-size:7px}.top-divider,.module-sub{display:none}.module-title{font-size:12px}.userbox span{display:none}.avatar{height:32px;width:32px}.app{padding:8px}.hero{border-radius:2px}.hero-inner{padding:26px 14px;gap:22px}.hero-heading h1{font-size:39px}.hero-heading:before{height:76px}.hero-copy p{font-size:13px;margin-left:20px}.select-card{padding:17px 14px;border-radius:14px}.card-head{gap:10px;flex-wrap:wrap}.card-head h2{font-size:17px}.card-head p{font-size:11px}.card-head .spacer{display:none}.card-head #refresh{margin-left:auto}.folder-row{flex-direction:column}.folder-select,.folder-row .btn{width:100%}.stats{grid-template-columns:1fr}.screen-head h1{font-size:20px}.filters input,.filters select,.filters .btn{width:100%;min-width:0}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brand-mark">T</div><div><div class="brand-name">TOTAL</div><div class="brand-sub">SERVICIOS FINANCIEROS</div></div></div>
+  <div class="top-divider"></div>
+  <div><div class="module-title">Gestión Documental LSB</div><div class="module-sub">Extracción, validación y consolidación de oficios SBS / Fiscalías / Poder Judicial</div></div>
+  <div class="userbox"><div class="avatar">F</div><span>Flor Patricia Cuba Pirca</span></div>
+</header>
+
+<main class="app">
+  <section class="screen active" id="screenSelect">
+    <div class="hero">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <div class="hero-heading"><h1>Selección<br>de <span>carpetas</span></h1></div>
+          <p>Selecciona la carpeta mensual del repositorio de oficios SBS que deseas consultar y procesar.</p>
+        </div>
+        <div class="select-card">
+          <div class="card-head">
+            <div class="cloud-icon" aria-label="SharePoint">
+              <svg viewBox="0 0 64 48" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+                <path d="M23.7 38.5h25.1c7.1 0 11.7-4.7 11.7-10.5 0-5.5-4.2-9.9-9.8-10.4C48.9 9.5 41.8 4 33.6 4c-8.3 0-15.3 5.8-17 13.6C8.8 18.1 4 22.7 4 28.5c0 5.6 4.5 10 10.2 10h9.5Z" fill="#0879d9"/>
+                <path d="M22 18.4 33 12l11 6.4v13L33 38l-11-6.6v-13Z" fill="#0364b8" opacity=".18"/>
+                <path d="M25.5 18.5 33 14l7.5 4.5v9L33 32l-7.5-4.5v-9Z" fill="#fff" opacity=".94"/>
+                <path d="M30 20h5.1c1.6 0 2.5.8 2.5 2s-.9 1.9-2.5 1.9h-2.4v2.8H30v-6.7Zm2.7 2.2h2c.6 0 .9-.2.9-.7s-.3-.7-.9-.7h-2v1.4Z" fill="#0879d9"/>
+              </svg>
+            </div>
+            <div><h2>SharePoint – Repositorio LSB</h2><p>LEGAL / Compliance / OCN / Oficios SBS / 2026 / REPOSITORIO</p></div>
+            <div class="spacer"></div>
+            <button class="btn btn-secondary" id="refresh">↻ Actualizar</button>
+          </div>
+          <div class="folder-row">
+            <select class="folder-select" id="month"><option value="">Conexión pendiente</option></select>
+            <button class="btn btn-primary" id="process" disabled>▷ Procesar carpeta</button>
+          </div>
+          <div class="hint" id="folderHint">La lista se cargará desde SharePoint cuando configures la URL del flujo.</div>
+          <div class="status" id="selectStatus" role="status" aria-live="polite"></div>
+          <div class="progress" id="selectProgress" hidden><i id="selectBar"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="screenResults">
+    <div class="screen-head">
+      <button class="btn btn-secondary" id="back">← Volver a carpetas</button>
+      <div><h1>Carpetas y documentos del mes</h1><p id="monthLabel">Repositorio LSB · 2026</p></div>
+      <div class="spacer"></div>
+      <button class="btn btn-secondary" id="refreshOffices">↻ Actualizar listado</button>
+    </div>
+    <div class="stats">
+      <div class="panel stat"><div class="stat-icon">▣</div><div><b id="officeCount">0</b><small>Carpetas de oficios</small></div></div>
+      <div class="panel stat"><div class="stat-icon">▤</div><div><b id="pdfCount">0</b><small>Archivos PDF encontrados</small></div></div>
+      <div class="panel stat"><div class="stat-icon">✓</div><div><b id="downloadCount">0</b><small>PDF recuperados en esta sesión</small></div></div>
+    </div>
+    <div class="panel">
+      <div class="filters">
+        <input id="search" type="search" placeholder="Buscar carpeta u oficio...">
+        <button class="btn btn-secondary" id="export">↓ Exportar inventario CSV</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>N.º</th><th>Carpeta del oficio</th><th>Documento PDF</th><th>Tipo</th><th>Tamaño</th><th>Última modificación</th><th>Acción</th></tr></thead>
+          <tbody id="rows"><tr><td colspan="7" class="empty">Selecciona un mes para consultar sus carpetas y documentos.</td></tr></tbody>
+        </table>
+      </div>
+      <div class="bottom"><span id="rowCount" class="hint">0 documentos</span><div class="spacer"></div><span class="hint">Los archivos originales permanecen en SharePoint.</span></div>
+    </div>
+    <div class="footnote">La recuperación del PDF no modifica el documento original.</div>
+  </section>
+</main>
+
+<div class="modal" id="messageModal"><div class="dialog"><h3 id="modalTitle">Aviso</h3><p id="modalMessage"></p><div class="dialog-actions"><button class="btn btn-primary" id="modalClose">Aceptar</button></div></div></div>
+
+<script>
+'use strict';
+
+/* ============================================================
+   CONFIGURACIÓN
+   Pega aquí la URL COMPLETA del disparador HTTP de Power Automate.
+   No pegues una clave aislada. La URL puede contener un parámetro sig=.
+   IMPORTANTE: una URL firmada dentro del HTML queda visible para quien
+   pueda abrir el archivo. Para expedientes confidenciales, usa un
+   backend/autenticación institucional antes de ponerlo en producción.
+   ============================================================ */
+const FLOW_URL = 'https://default2e32ce4d97184ed381d28de99f5e6a.e3.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/efa472c068cc42e2a82c6603233849aa/triggers/manual/paths/invoke?api-version=1';
+const YEAR = 2026;
+
+/* Contrato esperado del flujo:
+   1) list_months:
+      Entrada: {action:"list_months", year:2026, repository:"REPOSITORIO"}
+      Salida:  {success:true, months:[{name,id,path,uniqueId,modified}]}
+
+   2) list_offices:
+      Entrada: {action:"list_offices", year:2026, monthId:"...", monthName:"..."}
+      Salida:  {success:true, offices:[{name,id,path,files:[{name,id,path,size,modified,contentType}]}]}
+
+   3) get_pdf:
+      Entrada: {action:"get_pdf", year:2026, monthId:"...", fileId:"...", fileName:"..."}
+      Salida:  {success:true, file:{name,contentType,contentBase64}}
+*/
+
+const $ = (selector) => document.querySelector(selector);
+let months = [];
+let offices = [];
+let documents = [];
+let selectedMonth = null;
+let downloadedCount = 0;
+
+function flowConfigured(){
+  return FLOW_URL.startsWith('https://') && !FLOW_URL.includes('PEGA_AQUI');
+}
+function setStatus(message, type='info'){
+  const el = $('#selectStatus');
+  el.textContent = message;
+  el.className = 'status show ' + type;
+}
+function setProgress(percent){ $('#selectBar').style.width = Math.max(0,Math.min(100,percent)) + '%'; }
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function escapeHtml(value){
+  return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function parseResponseText(text){
+  try { return JSON.parse(text); }
+  catch { throw new Error('La respuesta del flujo no es JSON válido. Revisa la acción Respuesta HTTP.'); }
+}
+async function callFlow(payload){
+  if(!flowConfigured()) throw new Error('Falta pegar la URL completa del flujo en la constante FLOW_URL.');
+  let response;
+  try{
+    response = await fetch(FLOW_URL, {
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify(payload)
+    });
+  }catch(error){
+    throw new Error('No se pudo comunicar con Power Automate. Puede ser un problema de CORS, autenticación o conexión. Detalle: ' + error.message);
+  }
+  const raw = await response.text();
+  const data = parseResponseText(raw);
+  if(!response.ok) throw new Error(data?.error?.message || data?.message || ('Power Automate respondió HTTP ' + response.status));
+  if(data && data.success === false) throw new Error(data.error?.message || data.error || data.message || 'El flujo informó que la operación no fue exitosa.');
+  return data;
+}
+function normalizeMonths(data){
+  const list = data.months ?? data.folders ?? data.value ?? [];
+  if(!Array.isArray(list)) throw new Error('La respuesta list_months debe contener un arreglo months.');
+  return list.map(item => ({
+    name:item.name ?? item.Name ?? item.displayName ?? 'Carpeta sin nombre',
+    id:item.id ?? item.Id ?? item.UniqueId ?? item.uniqueId ?? item.path ?? item.ServerRelativeUrl,
+    path:item.path ?? item.ServerRelativeUrl ?? item.serverRelativeUrl ?? item.id,
+    uniqueId:item.uniqueId ?? item.UniqueId ?? '',
+    modified:item.modified ?? item.TimeLastModified ?? ''
+  })).filter(item => item.id);
+}
+function renderMonths(){
+  const select = $('#month');
+  select.innerHTML = '<option value="">Selecciona un mes...</option>';
+  months.forEach(month => {
+    const option = document.createElement('option');
+    option.value = String(month.id);
+    option.textContent = month.name;
+    select.appendChild(option);
+  });
+  $('#process').disabled = months.length === 0;
+  $('#folderHint').textContent = months.length + ' carpetas mensuales encontradas en el repositorio.';
+}
+async function loadMonths(){
+  $('#refresh').disabled = true;
+  $('#process').disabled = true;
+  setStatus('Consultando las carpetas reales de SharePoint…','info');
+  try{
+    const data = await callFlow({action:'list_months',year:YEAR,repository:'REPOSITORIO'});
+    months = normalizeMonths(data);
+    renderMonths();
+    setStatus(months.length ? 'Conexión correcta. Se encontraron ' + months.length + ' carpetas mensuales.' : 'La consulta respondió correctamente, pero no encontró carpetas. Verifica la ruta y los permisos.','' + (months.length ? 'good' : 'info'));
+  }catch(error){
+    setStatus(error.message,'error');
+    $('#folderHint').textContent = 'No se pudo confirmar la lectura de SharePoint.';
+  }finally{
+    $('#refresh').disabled = false;
+    $('#process').disabled = !$('#month').value;
+  }
+}
+function normalizeOffices(data){
+  const source = data.offices ?? data.folders ?? data.items ?? [];
+  if(!Array.isArray(source)) throw new Error('La respuesta list_offices debe contener un arreglo offices.');
+  offices = source.map((office,index) => ({
+    name:office.name ?? office.Name ?? office.folderName ?? ('Carpeta ' + (index+1)),
+    id:office.id ?? office.Id ?? office.UniqueId ?? office.uniqueId ?? office.path ?? office.ServerRelativeUrl,
+    path:office.path ?? office.ServerRelativeUrl ?? office.serverRelativeUrl ?? '',
+    files:Array.isArray(office.files) ? office.files : (Array.isArray(office.documents) ? office.documents : [])
+  }));
+  documents = [];
+  offices.forEach(office => office.files.forEach(file => documents.push({
+    officeName:office.name,
+    officeId:office.id,
+    officePath:office.path,
+    name:file.name ?? file.Name ?? file.fileName ?? 'PDF sin nombre',
+    id:file.id ?? file.Id ?? file.UniqueId ?? file.uniqueId ?? file.identifier,
+    path:file.path ?? file.ServerRelativeUrl ?? file.serverRelativeUrl ?? '',
+    size:file.size ?? file.Length ?? file.length ?? '',
+    modified:file.modified ?? file.TimeLastModified ?? file.lastModified ?? '',
+    contentType:file.contentType ?? file.mimeType ?? file.ContentType ?? 'application/pdf'
+  })));
+  // También admite un arreglo files en el nivel superior de la respuesta.
+  if(documents.length === 0 && Array.isArray(data.files)){
+    data.files.forEach(file => documents.push({
+      officeName:file.officeName ?? file.folderName ?? 'Carpeta no especificada',
+      officeId:file.officeId ?? '', officePath:file.officePath ?? '',
+      name:file.name ?? file.Name ?? file.fileName ?? 'PDF sin nombre',
+      id:file.id ?? file.Id ?? file.UniqueId ?? file.uniqueId ?? file.identifier,
+      path:file.path ?? file.ServerRelativeUrl ?? '',
+      size:file.size ?? file.Length ?? '',
+      modified:file.modified ?? file.TimeLastModified ?? '',
+      contentType:file.contentType ?? file.mimeType ?? 'application/pdf'
+    }));
+  }
+}
+function formatSize(value){
+  const n = Number(value);
+  if(!Number.isFinite(n) || n <= 0) return '—';
+  if(n < 1024*1024) return Math.round(n/1024) + ' KB';
+  return (n/(1024*1024)).toFixed(2) + ' MB';
+}
+function statusPill(text){ return '<span class="pill neutral">' + escapeHtml(text) + '</span>'; }
+function renderDocuments(){
+  const query = $('#search').value.trim().toLowerCase();
+  const visible = documents.filter(doc => [doc.officeName,doc.name,doc.path].join(' ').toLowerCase().includes(query));
+  const rows = $('#rows');
+  if(!visible.length){
+    rows.innerHTML = '<tr><td colspan="7" class="empty">' + (documents.length ? 'No hay documentos que coincidan con la búsqueda.' : 'No se encontraron PDF dentro de las carpetas consultadas.') + '</td></tr>';
+  }else{
+    rows.innerHTML = visible.map((doc,index) => {
+      const originalIndex = documents.indexOf(doc);
+      const action = doc.id
+        ? '<button class="row-action" data-get-pdf="' + originalIndex + '">↓ Descargar PDF</button>'
+        : '<span class="pill warn">Falta identificador</span>';
+      return '<tr>' +
+        '<td>' + (index+1) + '</td>' +
+        '<td><strong>' + escapeHtml(doc.officeName) + '</strong></td>' +
+        '<td>' + escapeHtml(doc.name) + '</td>' +
+        '<td>' + statusPill(doc.contentType) + '</td>' +
+        '<td>' + formatSize(doc.size) + '</td>' +
+        '<td>' + escapeHtml(doc.modified || '—') + '</td>' +
+        '<td>' + action + '</td>' +
+      '</tr>';
+    }).join('');
+  }
+  $('#rowCount').textContent = visible.length + ' de ' + documents.length + ' documentos';
+  document.querySelectorAll('[data-get-pdf]').forEach(button => button.addEventListener('click', () => downloadPdf(documents[Number(button.dataset.getPdf)],button)));
+}
+function updateStats(){
+  $('#officeCount').textContent = offices.length;
+  $('#pdfCount').textContent = documents.length;
+  $('#downloadCount').textContent = downloadedCount;
+}
+async function loadOffices(){
+  if(!selectedMonth) return;
+  $('#refreshOffices').disabled = true;
+  $('#rows').innerHTML = '<tr><td colspan="7" class="empty">Consultando las carpetas y documentos del mes…</td></tr>';
+  try{
+    const data = await callFlow({
+      action:'list_offices', year:YEAR,
+      monthId:selectedMonth.id, monthName:selectedMonth.name,
+      monthPath:selectedMonth.path
+    });
+    normalizeOffices(data);
+    $('#monthLabel').textContent = selectedMonth.name + ' · ' + YEAR;
+    updateStats();
+    renderDocuments();
+    showScreen('screenResults');
+  }catch(error){
+    showScreen('screenSelect');
+    setStatus(error.message,'error');
+  }finally{
+    $('#refreshOffices').disabled = false;
+  }
+}
+async function processMonth(){
+  const id = $('#month').value;
+  selectedMonth = months.find(month => String(month.id) === String(id));
+  if(!selectedMonth) return;
+  $('#process').disabled = true;
+  $('#selectProgress').hidden = false;
+  setProgress(35);
+  setStatus('Leyendo las carpetas de oficios de ' + selectedMonth.name + '…','info');
+  await loadOffices();
+  setProgress(100);
+  $('#selectProgress').hidden = true;
+  $('#process').disabled = false;
+}
+function base64ToBlob(base64,mimeType){
+  const clean = String(base64).replace(/^data:.*?;base64,/,'').replace(/\s/g,'');
+  const binary = atob(clean);
+  const chunks = [];
+  const chunkSize = 1024 * 512;
+  for(let offset=0;offset<binary.length;offset+=chunkSize){
+    const slice = binary.slice(offset,offset+chunkSize);
+    const bytes = new Uint8Array(slice.length);
+    for(let i=0;i<slice.length;i++) bytes[i] = slice.charCodeAt(i);
+    chunks.push(bytes);
+  }
+  return new Blob(chunks,{type:mimeType || 'application/pdf'});
+}
+async function downloadPdf(doc,button){
+  if(!doc || !doc.id) return;
+  const oldText = button.textContent;
+  button.disabled = true;
+  button.textContent = 'Recuperando…';
+  try{
+    const data = await callFlow({
+      action:'get_pdf', year:YEAR,
+      monthId:selectedMonth?.id,
+      fileId:doc.id, filePath:doc.path,
+      fileName:doc.name, officeId:doc.officeId
+    });
+    const file = data.file ?? data;
+    const base64 = file.contentBase64 ?? file.base64 ?? file.contentBytes ?? data.contentBase64 ?? data.base64;
+    if(!base64) throw new Error('El flujo encontró el archivo, pero no devolvió el contenido Base64 del PDF. Revisa la respuesta de get_pdf.');
+    const blob = base64ToBlob(base64,file.contentType ?? file.mimeType ?? doc.contentType);
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = file.name ?? file.fileName ?? doc.name ?? 'documento.pdf';
+    document.body.appendChild(anchor); anchor.click(); anchor.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1500);
+    downloadedCount++;
+    updateStats();
+    button.textContent = 'Descargado ✓';
+  }catch(error){
+    openMessage('No se pudo recuperar el PDF',error.message);
+    button.textContent = oldText;
+  }finally{
+    button.disabled = false;
+  }
+}
+function exportInventory(){
+  const columns = ['Carpeta del oficio','Documento PDF','Identificador','Ruta','Tamaño','Última modificación'];
+  const lines = [columns.join(';'),...documents.map(doc => [doc.officeName,doc.name,doc.id,doc.path,doc.size,doc.modified].map(value=>'"'+String(value??'').replace(/"/g,'""')+'"').join(';'))];
+  const blob = new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement('a');anchor.href=url;anchor.download='Inventario_LSB_'+(selectedMonth?.name||'mes')+'_'+YEAR+'.csv';anchor.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+function openMessage(title,message){$('#modalTitle').textContent=title;$('#modalMessage').textContent=message;$('#messageModal').classList.add('open');}
+
+$('#refresh').addEventListener('click',loadMonths);
+$('#month').addEventListener('change',()=>$('#process').disabled=!$('#month').value);
+$('#process').addEventListener('click',processMonth);
+$('#back').addEventListener('click',()=>showScreen('screenSelect'));
+$('#refreshOffices').addEventListener('click',loadOffices);
+$('#search').addEventListener('input',renderDocuments);
+$('#export').addEventListener('click',exportInventory);
+$('#modalClose').addEventListener('click',()=>$('#messageModal').classList.remove('open'));
+$('#messageModal').addEventListener('click',event=>{if(event.target===$('#messageModal'))$('#messageModal').classList.remove('open');});
+
+if(flowConfigured()) loadMonths();
+else {
+  $('#month').innerHTML = '<option value="">Conexión pendiente de configurar</option>';
+  $('#process').disabled = true;
+  setStatus('HTML preparado. Pega la URL completa del flujo HTTP de Power Automate en la constante FLOW_URL para iniciar la conexión.','info');
+}
+</script>
+</body>
+</html>
+
